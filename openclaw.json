@@ -78,7 +78,7 @@
         "primary": "openrouter/nvidia/nemotron-3-super-120b-a12b:free",
         "fallbacks": [
           "openrouter/hunter-alpha",
-          "ollama/llama3:latest"
+          "ollama/llama3:3b"
         ]
       },
       "models": {
@@ -169,5 +169,6 @@
       "mode": "off",
       "resetOnExit": false
     }
-  }
+  },
+  "base_path": "/home/joshr/.openclaw"
 }
