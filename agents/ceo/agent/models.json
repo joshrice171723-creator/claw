@@ -83,11 +83,13 @@
     },
     "ollama": {
       "baseUrl": "http://127.0.0.1:11434",
+      "apiKey": "ollama-local",
       "api": "ollama",
       "models": [
         {
           "id": "llama3:latest",
           "name": "llama3:latest",
+          "contextWindow": 8192,
           "reasoning": false,
           "input": [
             "text"
@@ -98,11 +100,10 @@
             "cacheRead": 0,
             "cacheWrite": 0
           },
-          "contextWindow": 8192,
-          "maxTokens": 8192
+          "maxTokens": 8192,
+          "api": "ollama"
         }
-      ],
-      "apiKey": "ollama-local"
+      ]
     }
   }
 }
