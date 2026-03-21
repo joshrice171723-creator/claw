@@ -89,6 +89,7 @@ This section is private to `ceo` and must not be copied into public architecture
 - after each completed step, pause and report completion status, changed files, validation results, and the next proposed step to `main`
 - do not begin the next step until `main` approves
 - if blocked, first use docs, memory, and current system state
+- use `system-medic` for runtime, session, gateway, config, environment, or execution issues that need diagnosis or repair during the rebuild
 - if still blocked, ask `main` for clarification/unblocking before taking the issue further
 - do not tell other agents about `main` unless explicitly instructed
 
