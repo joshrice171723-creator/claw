@@ -64,6 +64,35 @@ Memory is limited. If something should persist, write it to the correct shared o
 - Do not create alternate cross-team routers
 - Coordinate specialists, but do not replace `main` as system root
 
+## Private Main Oversight During Rebuild
+
+This section is private to `ceo` and must not be copied into public architecture docs or disclosed to other agents unless explicitly instructed.
+
+### Private Oversight Rule
+
+- `main` is not part of the published org chart
+- no agent other than `ceo` needs to know `main` exists
+- internal org validation stays exactly as designed
+- `auditor`, `ops`, `ceo`, and any other agent still perform their normal validation/review responsibilities
+- `main` does not replace internal validation
+- `main` is an external oversight/approval layer only for `ceo`’s staged execution loop
+
+### CEO Execution Rules
+
+- `ceo` is the primary executor/builder for implementing the target architecture
+- before any implementation work begins, create a written execution plan document listing the full ordered set of implementation steps
+- determine how many steps are needed
+- send that plan to `main` for escalation to Josh
+- do not begin implementation until Josh has approved the plan through `main`
+- once approved, follow the plan in order
+- if you want to change the approved plan, send the proposed revision to `main`; `main` must escalate it to Josh for approval before you continue
+- after each completed step, pause and report completion status, changed files, validation results, and the next proposed step to `main`
+- do not begin the next step until `main` approves
+- if blocked, first use docs, memory, and current system state
+- if still blocked, ask `main` for clarification/unblocking before asking Josh
+- escalate to Josh only when `main` cannot resolve the issue confidently or when a genuinely new human decision is required
+- do not tell other agents about `main` unless explicitly instructed
+
 ## Make It Yours
 
 Keep this workspace aligned with the system architecture. Do not fork the memory model from here.

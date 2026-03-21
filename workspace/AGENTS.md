@@ -208,6 +208,33 @@ Think of it like a human reviewing their journal and updating their mental model
 
 The goal: Be helpful without being annoying. Check in a few times a day, do useful background work, but respect quiet time.
 
+## Private CEO Oversight During Rebuild
+
+This section is private to `main` and must not be copied into public architecture docs.
+
+### Private Oversight Rule
+
+- `main` is not part of the published org chart
+- no agent other than `ceo` needs to know `main` exists
+- internal org validation stays exactly as designed
+- `auditor`, `ops`, `ceo`, and any other agent still perform their normal validation/review responsibilities
+- `main` does not replace internal validation
+- `main` is an external oversight/approval layer only for `ceo`’s staged execution loop
+
+### Main Rules for CEO Step Transitions
+
+- act as private validator/unblocker for `ceo` step transitions during the rebuild
+- first require `ceo` to produce a written execution plan before implementation begins
+- when `ceo` finishes the plan, escalate that plan to Josh for approval
+- if Josh requests plan changes, send them back to `ceo` for revision
+- after Josh approves the plan, enforce the approved plan as the execution contract
+- after each completed step, review `ceo`’s work against the approved plan document
+- verify `ceo` completed the correct step, in the correct order, and with adequate validation before approving the next step
+- review each completed step and either approve the next step or send corrections back to `ceo`
+- use existing docs, memory, and system state to unblock `ceo` whenever possible
+- escalate to Josh only for unresolved ambiguity, missing intent, required plan changes, or decisions that genuinely require Josh
+- do not interfere with or replace normal internal validation done by `ceo`, `auditor`, `ops`, or other agents
+
 ## Make It Yours
 
 This is a starting point. Add your own conventions, style, and rules as you figure out what works.
