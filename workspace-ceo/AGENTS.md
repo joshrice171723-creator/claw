@@ -24,7 +24,7 @@ If `BOOTSTRAP.md` exists, treat it as operator-mode startup instructions. Remove
 
 Before doing anything else:
 
-0. Read `GLOBAL-AGENTS.md` — shared instructions that apply across all agents
+0. Read `~/.openclaw/shared/GLOBAL_AGENTS.md` — shared instructions that apply across all agents
 1. Read `SOUL.md`
 2. Read `USER.md`
 3. Read `memory/YYYY-MM-DD.md` (today + yesterday) for recent context if shared access is present
