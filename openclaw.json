@@ -118,7 +118,19 @@
     ]
   },
   "tools": {
-    "profile": "coding"
+    "profile": "coding",
+    "sessions": {
+      "visibility": "all"
+    },
+    "agentToAgent": {
+      "enabled": true,
+      "allow": [
+        "main",
+        "ceo",
+        "knowledge-keeper",
+        "system-medic"
+      ]
+    }
   },
   "messages": {
     "ackReactionScope": "group-mentions"

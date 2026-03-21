@@ -1,5 +1,11 @@
 # HEARTBEAT.md
 
+## Rebuild Watchdog (every heartbeat while rebuild is active)
+- [ ] If target architecture rebuild is active, check whether `ceo` has gone quiet or appears stalled
+- [ ] If `ceo` has an active assigned step and has not provided a meaningful update recently, ask for a concise progress/blocker update
+- [ ] If `ceo` reports an operational blocker or appears unhealthy/stuck, involve `system-medic`
+- [ ] Keep progress nudges concise; do not interrupt healthy active work unnecessarily
+
 ## Memory Update (every heartbeat)
 - [ ] Check `memory/YYYY-MM-DD.md` (today) for recent changes
 - [ ] If ANY conversation happened since last check — log/update daily memory WITH TIMESTAMPS (`[HH:MM:SS CDT]`)
