@@ -78,11 +78,13 @@ Routing Rule
 
 CEO is sole cross-team router.
 
-Teams/standalones never route directly to each other.
+Teams never route directly to other teams.
 
 All cross-team work goes through CEO.
 
-Retrieval rule: agents try lightweight local/canonical lookup first; if the answer is unclear, old, cross-agent, or hard to find, CEO routes the request to knowledge-keeper for deep-memory retrieval.
+Exception: standalone specialists knowledge-keeper and system-medic may be contacted directly by any agent.
+
+Retrieval rule: agents try lightweight local/canonical lookup first; if the answer is unclear, old, cross-agent, or hard to find, they may contact knowledge-keeper directly for deep-memory retrieval, or CEO may route the request there.
 
 CEO reads SYSTEM-MAP.md first, identifies lead/specialist, delegates via handoff file.
 

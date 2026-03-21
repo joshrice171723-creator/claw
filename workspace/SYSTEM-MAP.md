@@ -80,7 +80,9 @@ Current date: March 21, 2026
 - Shared file-backed memory is the source of durable recall, not isolated per-agent chat history
 - Each agent may keep local short-lived daily memory files at `memory/YYYY-MM-DD.md` for recent working context
 - Agent-local memory is not the durable source of truth; important facts/decisions/docs must be promoted to canonical shared memory
-- Default retrieval flow: lightweight local/canonical lookup first; if unclear or old, route through CEO to knowledge-keeper for deeper retrieval; return only the needed findings/snippets
+- Default retrieval flow: lightweight local/canonical lookup first; if unclear or old, contact knowledge-keeper directly or route through CEO for deeper retrieval; return only the needed findings/snippets
 - Heartbeat supports existing curation/logging without heavy QMD or instability
+
+Last deployment: [date – meta-team-ops fills on update]ability
 
 Last deployment: [date – meta-team-ops fills on update]

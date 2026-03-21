@@ -53,7 +53,7 @@ Failure Route: [back to which previous agent/step]
 - Important facts, decisions, and reusable knowledge must be promoted to canonical shared memory rather than left only in local agent memory
 - Default retrieval pattern:
   1. Try lightweight local/canonical lookup first
-  2. If the answer is unclear, old, cross-agent, or not easily found, route a retrieval request through CEO to knowledge-keeper
+  2. If the answer is unclear, old, cross-agent, or not easily found, contact knowledge-keeper directly or route via CEO
   3. knowledge-keeper performs deeper memory search and returns only the relevant findings/snippets
 - Goal: keep most agents lean while making knowledge-keeper the deep-memory specialist
 - Meta Team must preserve this architecture when building new agents, prompts, workspaces, and routing rules
