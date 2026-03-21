@@ -41,6 +41,8 @@
 - **OpenClaw model** — Default/runtime currently `openai-codex/gpt-5.4`
 - **Caching** — No generic `cache: high` config setting found for current model/provider; OpenClaw status already reports cache on
 - **GitHub SSH** — Local key `/home/joshr/.ssh/id_ed25519_mission` now authenticates successfully to GitHub as `joshrice171723-creator`; fingerprint `SHA256:XGRKT15c/TSRyzGqhsfIuBP4k2T1QMu78UUT1OGIQ0Y`
+- **Top-level repo** — `/home/joshr/.openclaw` is now the primary git repo, pushed to `git@github.com:joshrice171723-creator/claw.git`
+- **Global agent instructions** — Shared cross-agent instructions now live in `/home/joshr/.openclaw/shared/GLOBAL_AGENTS.md`, and each workspace `AGENTS.md` points to `~/.openclaw/shared/GLOBAL_AGENTS.md`
 - **Model fallback order** — Default model chain is now Codex primary → OpenRouter Hunter Alpha first fallback → Ollama `llama3:latest` second fallback via `/home/joshr/.openclaw/openclaw.json`
 
 ---
