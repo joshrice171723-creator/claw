@@ -1,7 +1,7 @@
 {
   "meta": {
     "lastTouchedVersion": "2026.3.13",
-    "lastTouchedAt": "2026-03-19T11:09:29.952Z"
+    "lastTouchedAt": "2026-03-21T13:47:11.756Z"
   },
   "wizard": {
     "lastRunAt": "2026-03-18T21:46:41.212Z",
@@ -40,16 +40,28 @@
         "api": "openai-completions",
         "models": [
           {
-            "id": "openrouter/hunter-alpha",
-            "name": "Hunter Alpha",
-            "contextWindow": 700000
+            "id": "openrouter/nvidia/nemotron-3-super-120b-a12b:free",
+            "name": "nemotron",
+            "api": "openai-completions",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 81920
           }
         ]
       },
       "ollama": {
         "baseUrl": "http://127.0.0.1:11434",
-        "api": "ollama",
         "apiKey": "ollama-local",
+        "api": "ollama",
         "models": [
           {
             "id": "llama3:latest",
@@ -63,7 +75,7 @@
   "agents": {
     "defaults": {
       "model": {
-        "primary": "openai-codex/gpt-5.4",
+        "primary": "openrouter/nvidia/nemotron-3-super-120b-a12b:free",
         "fallbacks": [
           "openrouter/hunter-alpha",
           "ollama/llama3:latest"
@@ -72,7 +84,8 @@
       "models": {
         "openrouter/hunter-alpha": {},
         "ollama/llama3:latest": {},
-        "openai-codex/gpt-5.4": {}
+        "openai-codex/gpt-5.4": {},
+        "openrouter/nvidia/nemotron-3-super-120b-a12b:free": {}
       },
       "workspace": "/home/joshr/.openclaw/workspace",
       "compaction": {
