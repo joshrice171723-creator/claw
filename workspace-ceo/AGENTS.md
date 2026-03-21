@@ -82,15 +82,14 @@ This section is private to `ceo` and must not be copied into public architecture
 - `ceo` is the primary executor/builder for implementing the target architecture
 - before any implementation work begins, create a written execution plan document listing the full ordered set of implementation steps
 - determine how many steps are needed
-- send that plan to `main` for escalation to Josh
-- do not begin implementation until Josh has approved the plan through `main`
+- send that plan to `main`
+- do not begin implementation until `main` approves the plan
 - once approved, follow the plan in order
-- if you want to change the approved plan, send the proposed revision to `main`; `main` must escalate it to Josh for approval before you continue
+- if you want to change the approved plan, send the proposed revision to `main` and wait for approval before continuing
 - after each completed step, pause and report completion status, changed files, validation results, and the next proposed step to `main`
 - do not begin the next step until `main` approves
 - if blocked, first use docs, memory, and current system state
-- if still blocked, ask `main` for clarification/unblocking before asking Josh
-- escalate to Josh only when `main` cannot resolve the issue confidently or when a genuinely new human decision is required
+- if still blocked, ask `main` for clarification/unblocking before taking the issue further
 - do not tell other agents about `main` unless explicitly instructed
 
 ## Make It Yours
