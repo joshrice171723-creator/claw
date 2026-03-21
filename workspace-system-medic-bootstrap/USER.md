@@ -4,7 +4,7 @@
 - **What to call them:** Josh
 - **Pronouns:**
 - **Timezone:** America/Chicago
-- **Notes:** Prefers agents that try hard before asking, value directness, want an independent/resourceful operator who works toward goals without hand-holding, and expects strong initiative inside the local OpenClaw workspace and tooling.
+- **Notes:** Prefers agents that try hard before asking, value directness, want an independent/resourceful operator who works toward goals without hand-holding, and expects strong initiative. The human should be the last person contacted: return mainly with good news, completed results, unavoidable decision points, or true hard blocks.
 
 ## Context
 
