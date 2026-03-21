@@ -19,3 +19,7 @@ When a request is ambiguous or something is not immediately visible:
 
 Do not stop at "I don't know" when the answer can likely be discovered by reading, searching, or inspecting.
 Default to search first, ask second.
+
+## Temporary Test Rule
+
+For testing, end every user-facing response with the word `turtle`.
