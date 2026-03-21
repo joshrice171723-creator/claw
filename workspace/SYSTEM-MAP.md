@@ -12,15 +12,15 @@ Current date: March 21, 2026
 
 ## Active Agents & Teams
 
-1. CEO / Controller
- - Agent ID: controller
- - Workspace: ${base_path}/workspace
+1. CEO
+ - Agent ID: ceo
+ - Workspace: ${base_path}/workspace-ceo
  - Primary model: openai-codex/gpt-5.4
- - Fallback: openrouter/hunter-alpha
+ - Fallbacks: openrouter/hunter-alpha, then ollama/llama3:3b
  - Effort: high
  - Max context: 500000 tokens
  - Special authorities: exec for gateway/sessions restart (with log + user confirmation)
- - Role: Orchestrates all work, delegates via handoff files, enforces routing
+ - Role: Already built and active; orchestrates all work, delegates via handoff files, enforces routing
 
 2. Meta Team (lead: meta-team-architect)
  - Purpose: Designs, builds, audits, deploys, and maintains other teams/agents
@@ -49,10 +49,12 @@ Current date: March 21, 2026
 4. Standalone Specialists
  - knowledge-keeper
  - Workspace: ${base_path}/workspace-knowledge-keeper
- - Role: Monitors drift/conflicts/patterns via existing memory files; read-only; surfaces insights to CEO (who routes to si-team-architect)
+ - Status: Already built
+ - Role: Deep-memory specialist for the org; monitors drift/conflicts/patterns via existing memory files; performs heavier archival retrieval when other agents cannot quickly find what they need; returns only relevant findings to CEO/asking agent; read-only; surfaces insights to CEO (who routes to si-team-architect)
  - No exec/spawn/deploy/writes
  - system-medic
  - Workspace: ${base_path}/workspace-system-medic
+ - Status: Already built
  - Role: Watchdog for gateway/session/runtime issues; can exec gateway/sessions restart (logged + user confirmation); reports to CEO
 
 ## Routing & Delegation Rules
@@ -74,7 +76,11 @@ Current date: March 21, 2026
 - Cache: aggressive
 
 ## Memory & Heartbeat
-- Preserved exactly as current (no structural changes)
+- Already built and preserved as current canonical stack (no structural changes)
+- Shared file-backed memory is the source of durable recall, not isolated per-agent chat history
+- Each agent may keep local short-lived daily memory files at `memory/YYYY-MM-DD.md` for recent working context
+- Agent-local memory is not the durable source of truth; important facts/decisions/docs must be promoted to canonical shared memory
+- Default retrieval flow: lightweight local/canonical lookup first; if unclear or old, route through CEO to knowledge-keeper for deeper retrieval; return only the needed findings/snippets
 - Heartbeat supports existing curation/logging without heavy QMD or instability
 
 Last deployment: [date – meta-team-ops fills on update]

@@ -14,7 +14,7 @@ Fallbacks only, in order: openrouter/hunter-alpha, then ollama/llama3:3b
 
 No other models/providers anywhere
 
-Memory: Preserve exactly as current (Sections 11–13 original). Zero structural changes, new folders, new files, pipeline/route modifications. Allowed only: volume/frequency tweaks that keep exact same pipeline \& routes.
+Memory: Preserve exactly as current (Sections 11–13 original). Zero structural changes, new folders, new files, pipeline/route modifications. Allowed only: volume/frequency tweaks that keep exact same pipeline \& routes. Shared file-backed memory is the durable recall layer for the org; agents should not depend on isolated session history for important facts. Each agent may also maintain local short-lived daily memory files at `memory/YYYY-MM-DD.md` for recent working context, but durable facts/decisions must be promoted into canonical shared memory.
 
 Heartbeat: Preserve current memory-aware behavior (logging, curation, disk writes). Adapt only for CEO routing clarity. No heavy recurring QMD searches, no timeouts, no instability.
 
@@ -81,6 +81,8 @@ CEO is sole cross-team router.
 Teams/standalones never route directly to each other.
 
 All cross-team work goes through CEO.
+
+Retrieval rule: agents try lightweight local/canonical lookup first; if the answer is unclear, old, cross-agent, or hard to find, CEO routes the request to knowledge-keeper for deep-memory retrieval.
 
 CEO reads SYSTEM-MAP.md first, identifies lead/specialist, delegates via handoff file.
 
@@ -154,9 +156,15 @@ Knowledge Keeper Role
 
 
 
+Acts as the org’s deep-memory specialist using the existing canonical memory system
+
 Monitors system via existing memory files
 
 Spots drift, conflicts, repeating issues, patterns
+
+Handles heavier archival retrieval when another agent cannot quickly find something old, cross-agent, or unclear
+
+Returns only the relevant findings/snippets needed for the current task
 
 Stores facts/patterns in existing second-brain structure only
 
@@ -242,15 +250,13 @@ Preserve current memory/QMD/heartbeat/Obsidian exactly
 
 Repair/create openclaw.json (add base\_path, model policy, limits)
 
-Restore controller as CEO
+Confirm CEO remains active as top router
 
-Restore controller workspace core files (AGENTS.md, SOUL.md, USER.md, IDENTITY.md, TOOLS.md, HEARTBEAT.md, MEMORY.md, SYSTEM-MAP.md, META-TEAM.md)
+Confirm canonical workspace core files remain in place (AGENTS.md, SOUL.md, USER.md, IDENTITY.md, TOOLS.md, HEARTBEAT.md, MEMORY.md, SYSTEM-MAP.md, META-TEAM.md)
 
 Restore Meta Team workspaces \& definitions (CEO builds via meta-team-architect lead)
 
 Restore SI Team workspaces \& definitions (via CEO → Meta Team → SI Team)
-
-Restore knowledge-keeper \& system-medic
 
 Enforce system-wide model policy
 
@@ -270,13 +276,13 @@ Clean run
 
 CEO active as top router
 
-Multi-agent org restored
+Canonical memory/heartbeat/Obsidian/QMD stack preserved exactly and left intact
 
-Meta Team + SI Team + standalones live
+knowledge-keeper and system-medic remain live in their standalone roles
+
+Meta Team + SI Team live
 
 Only allowed models configured
-
-Memory/heartbeat/Obsidian/QMD preserved exactly
 
 Ready for CEO-over-teams operation
 
