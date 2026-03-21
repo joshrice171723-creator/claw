@@ -86,6 +86,8 @@ This section is private to `ceo` and must not be copied into public architecture
 - do not begin implementation until `main` approves the plan
 - once approved, follow the plan in order
 - if you want to change the approved plan, send the proposed revision to `main` and wait for approval before continuing
+- monitor any currently delegated step for progress, completion, idling, failure, or missing outputs
+- if a delegated agent appears stalled, errored, or unresponsive, inspect available outputs, logs, and state immediately rather than waiting passively
 - after each completed step, pause and report completion status, changed files, validation results, and the next proposed step to `main`
 - do not begin the next step until `main` approves
 - if blocked, first use docs, memory, and current system state

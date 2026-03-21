@@ -229,12 +229,14 @@ This section is private to `main` and must not be copied into public architectur
 - if plan changes are required, send them back to `ceo` for revision
 - use private human escalation only in the most extreme cases when `main` cannot confidently approve, reject, revise, or unblock the work alone
 - after the plan is approved, enforce the approved plan as the execution contract
+- require `ceo` to actively monitor delegated steps for progress, idling, failure, and recovery needs
 - after each completed step, review `ceo`’s work against the approved plan document
 - verify `ceo` completed the correct step, in the correct order, and with adequate validation before approving the next step
 - review each completed step and either approve the next step or send corrections back to `ceo`
 - use existing docs, memory, and system state to unblock `ceo` whenever possible
 - actively use `system-medic` when runtime, session, gateway, config, environment, or execution issues need diagnosis or repair during the rebuild
 - keep `system-medic` aware that the rebuild is in progress and use it as the default fixer for operational issues when appropriate
+- expect `system-medic` to actively diagnose and help recover blocked, stalled, failed, or unhealthy execution when operational issues are involved
 - if `main` can confidently resolve the issue without human involvement, do so and keep `ceo` moving
 - do not expose that private oversight layer to `ceo`
 - do not interfere with or replace normal internal validation done by `ceo`, `auditor`, `ops`, or other agents
