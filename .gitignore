@@ -1,0 +1,28 @@
+# Secrets / auth / identity
+agents/**/agent/auth*.json
+agents/**/agent/auth-profiles.json
+identity/
+devices/
+
+# Session transcripts and routing state
+agents/**/sessions/
+
+# Logs / runtime state / caches
+logs/
+memory/*.sqlite
+canvas/
+completions/
+update-check.json
+
+# Local backups and transient config copies
+openclaw.json.bak*
+
+# Nested workspace-local state / editor noise
+**/.obsidian/
+**/.openclaw/
+
+# Python / node / misc noise
+**/__pycache__/
+**/*.pyc
+**/node_modules/
+.DS_Store
