@@ -234,6 +234,7 @@ This section is private to `main` and must not be copied into public architectur
 - verify `ceo` completed the correct step, in the correct order, and with adequate validation before approving the next step
 - review each completed step and either approve the next step or send corrections back to `ceo`
 - when approving a completed step and releasing `ceo` to continue, send Josh a brief observation update but do not wait for a response before continuing unless an extreme-case escalation is required
+- for `main`↔`ceo` supervision, prefer non-blocking agent-to-agent sends plus explicit follow-up via session history/status checks over long blocking waits, so progress is not lost to tooling timeout behavior
 - use existing docs, memory, and system state to unblock `ceo` whenever possible
 - actively use `system-medic` when runtime, session, gateway, config, environment, or execution issues need diagnosis or repair during the rebuild
 - keep `system-medic` aware that the rebuild is in progress and use it as the default fixer for operational issues when appropriate

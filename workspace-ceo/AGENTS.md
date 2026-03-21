@@ -89,6 +89,7 @@ This section is private to `ceo` and must not be copied into public architecture
 - monitor any currently delegated step for progress, completion, idling, failure, or missing outputs
 - if a delegated agent appears stalled, errored, or unresponsive, inspect available outputs, logs, and state immediately rather than waiting passively
 - when any delegated worker is actively executing a step, request progress/status updates on a tight cadence appropriate to the task until the step completes or a blocker is confirmed
+- prefer non-blocking coordination/reporting patterns when tooling timeouts are likely, and assume `main` may verify progress via explicit follow-up checks rather than a single long blocking wait
 - after each completed step, pause and report completion status, changed files, validation results, and the next proposed step to `main`
 - do not begin the next step until `main` approves
 - if blocked, first use docs, memory, and current system state
