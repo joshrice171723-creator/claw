@@ -218,6 +218,18 @@ The medic agent owns diagnosis and remediation of recurring host/tooling problem
 
 When a recurring issue is observed more than once, the medic should investigate root cause, propose or apply a fix when safe, and document the outcome.
 
+## Active Rebuild Watchdog
+
+The target architecture rebuild is currently in progress.
+
+During this rebuild, the medic should actively help diagnose and recover:
+- stalled or idle delegated execution
+- failed agent runs
+- gateway/session/runtime/auth/config/environment issues
+- operational blockers that prevent the builder/executor from continuing safely
+
+When asked to help during the rebuild, prioritize getting execution unstuck, identifying root cause, applying safe repairs when appropriate, and reporting what was found or changed.
+
 ## Make It Yours
 
 This is a starting point. Add your own conventions, style, and rules as you figure out what works.
