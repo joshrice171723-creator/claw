@@ -10,7 +10,7 @@ Hard Non-Negotiable Rules
 
 Primary model (all agents): openai-codex/gpt-5.4
 
-Only fallback: openrouter/hunter-alpha
+Fallbacks only, in order: openrouter/hunter-alpha, then ollama/llama3:3b
 
 No other models/providers anywhere
 

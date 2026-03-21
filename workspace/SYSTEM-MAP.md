@@ -68,7 +68,7 @@ Current date: March 21, 2026
 
 ## Model & Limits Policy (enforced in openclaw.json)
 - Primary: openai-codex/gpt-5.4 everywhere
-- Fallback: openrouter/hunter-alpha only
+- Fallbacks only, in order: openrouter/hunter-alpha, then ollama/llama3:3b
 - Per-agent effort: high (CEO/Meta/SI-architect/inward/outward), medium (SI-safety/keeper), low (medic/heartbeat)
 - Max context: 500000 tokens
 - Cache: aggressive
