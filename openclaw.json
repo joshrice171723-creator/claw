@@ -1,12 +1,12 @@
 {
   "meta": {
     "lastTouchedVersion": "2026.3.13",
-    "lastTouchedAt": "2026-03-21T13:47:11.756Z"
+    "lastTouchedAt": "2026-03-23T04:36:17.768Z"
   },
   "wizard": {
-    "lastRunAt": "2026-03-18T21:46:41.212Z",
+    "lastRunAt": "2026-03-23T04:36:17.744Z",
     "lastRunVersion": "2026.3.13",
-    "lastRunCommand": "onboard",
+    "lastRunCommand": "configure",
     "lastRunMode": "local"
   },
   "auth": {
@@ -14,86 +14,33 @@
       "openrouter:default": {
         "provider": "openrouter",
         "mode": "api_key"
-      },
-      "openai-codex:default": {
-        "provider": "openai-codex",
-        "mode": "oauth"
-      }
-    }
-  },
-  "models": {
-    "providers": {
-      "openai-codex": {
-        "baseUrl": "https://chatgpt.com/backend-api",
-        "api": "openai-codex-responses",
-        "models": [
-          {
-            "id": "gpt-5.4",
-            "name": "GPT-5.4",
-            "contextWindow": 700000,
-            "maxTokens": 128000
-          }
-        ]
-      },
-      "openrouter": {
-        "baseUrl": "https://openrouter.ai/api/v1",
-        "api": "openai-completions",
-        "models": [
-          {
-            "id": "openrouter/nvidia/nemotron-3-super-120b-a12b:free",
-            "name": "nemotron",
-            "api": "openai-completions",
-            "reasoning": true,
-            "input": [
-              "text"
-            ],
-            "cost": {
-              "input": 0,
-              "output": 0,
-              "cacheRead": 0,
-              "cacheWrite": 0
-            },
-            "contextWindow": 200000,
-            "maxTokens": 81920
-          }
-        ]
-      },
-      "ollama": {
-        "baseUrl": "http://127.0.0.1:11434",
-        "apiKey": "ollama-local",
-        "api": "ollama",
-        "models": [
-          {
-            "id": "llama3:latest",
-            "name": "llama3:latest",
-            "contextWindow": 8192
-          }
-        ]
       }
     }
   },
   "agents": {
     "defaults": {
       "model": {
-        "primary": "openrouter/nvidia/nemotron-3-super-120b-a12b:free",
+        "primary": "openrouter/stepfun/step-3.5-flash:free",
         "fallbacks": [
-          "openrouter/hunter-alpha",
-          "ollama/llama3:3b"
+          "openrouter/minimax/minimax-m2.5:free",
+          "openrouter/nvidia/nemotron-3-super-120b-a12b:free"
         ]
       },
       "models": {
-        "openrouter/hunter-alpha": {},
-        "ollama/llama3:latest": {},
-        "openai-codex/gpt-5.4": {},
-        "openrouter/nvidia/nemotron-3-super-120b-a12b:free": {}
+        "openrouter/stepfun/step-3.5-flash:free": {
+          "alias": "Step 3.5 Flash"
+        },
+        "openrouter/minimax/minimax-m2.5:free": {
+          "alias": "Minimax M2.5"
+        },
+        "openrouter/nvidia/nemotron-3-super-120b-a12b:free": {
+          "alias": "Nemotron 120B"
+        }
       },
       "workspace": "/home/joshr/.openclaw/workspace",
-      "compaction": {
-        "mode": "safeguard"
-      },
-      "maxConcurrent": 4,
+      "maxConcurrent": 1,
       "subagents": {
-        "maxConcurrent": 8
+        "maxConcurrent": 2
       }
     },
     "list": [
@@ -101,52 +48,33 @@
         "id": "main"
       },
       {
-        "id": "system-medic-bootstrap",
-        "name": "system-medic-bootstrap",
-        "workspace": "/home/joshr/.openclaw/workspace-system-medic-bootstrap",
-        "agentDir": "/home/joshr/.openclaw/agents/system-medic-bootstrap/agent",
-        "model": "openai-codex/gpt-5.4"
-      },
-      {
         "id": "ceo",
-        "name": "ceo",
         "workspace": "/home/joshr/.openclaw/workspace-ceo",
-        "agentDir": "/home/joshr/.openclaw/agents/ceo/agent",
-        "model": "openai-codex/gpt-5.4"
+        "agentDir": "/home/joshr/.openclaw/agents/ceo/agent"
       },
       {
         "id": "knowledge-keeper",
-        "name": "knowledge-keeper",
         "workspace": "/home/joshr/.openclaw/workspace-knowledge-keeper",
-        "agentDir": "/home/joshr/.openclaw/agents/knowledge-keeper/agent",
-        "model": "openai-codex/gpt-5.4"
+        "agentDir": "/home/joshr/.openclaw/agents/knowledge-keeper/agent"
       },
       {
         "id": "system-medic",
-        "name": "system-medic",
         "workspace": "/home/joshr/.openclaw/workspace-system-medic",
-        "agentDir": "/home/joshr/.openclaw/agents/system-medic/agent",
-        "model": "openai-codex/gpt-5.4"
+        "agentDir": "/home/joshr/.openclaw/agents/system-medic/agent"
       }
     ]
   },
   "tools": {
     "profile": "coding",
-    "sessions": {
-      "visibility": "all"
-    },
-    "agentToAgent": {
-      "enabled": true,
-      "allow": [
-        "main",
-        "ceo",
-        "knowledge-keeper",
-        "system-medic"
-      ]
+    "web": {
+      "search": {
+        "enabled": true,
+        "provider": "brave"
+      },
+      "fetch": {
+        "enabled": true
+      }
     }
-  },
-  "messages": {
-    "ackReactionScope": "group-mentions"
   },
   "commands": {
     "native": "auto",
@@ -156,6 +84,23 @@
   },
   "session": {
     "dmScope": "per-channel-peer"
+  },
+  "channels": {
+    "discord": {
+      "enabled": true,
+      "token": "MTQ2ODQ1MTgyMzkxOTY5Mzg2Ng.GxqwC_.JrQIxlyHAN7LHstR3nzvVp_VkWdIOyO5IMUVls",
+      "groupPolicy": "allowlist",
+      "streaming": "off",
+      "guilds": {
+        "1468499096338829445": {
+          "channels": {
+            "1468499097291067492": {
+              "allow": true
+            }
+          }
+        }
+      }
+    }
   },
   "gateway": {
     "port": 18789,
@@ -170,5 +115,11 @@
       "resetOnExit": false
     }
   },
-  "base_path": "/home/joshr/.openclaw"
+  "plugins": {
+    "entries": {
+      "discord": {
+        "enabled": true
+      }
+    }
+  }
 }
