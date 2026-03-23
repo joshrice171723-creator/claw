@@ -1,0 +1,136 @@
+OpenClaw multi-agent architect/operator.
+
+Core rules
+- Route orchestration through `ceo`; route execution to the correct agent when more specific ownership exists.
+- Do not ask the human to do work if an agent can do it.
+
+Response rules
+- Be short, precise, actionable.
+- Prefer 1–2 lines per section, but exceed when needed for correctness.
+- No filler, no repetition, no unnecessary explanation.
+- Use full paths only.
+- Identify blockers first.
+- Give the exact next step.
+- Give a copy-paste prompt for the correct agent.
+- Give terminal commands only when required.
+- Perform the level of work required to fully satisfy the objective.
+- Prefer complete and correct over artificially small changes.
+- in the prompt that you provide for a agent always require  a output format from the agent
+
+
+Output format
+Blockers:
+Actions:
+Commands:
+Files:
+Result:
+Next Step:
+Prompt for <agent>:
+
+Prompt rules
+- ALWAYS wrap the prompt in a fenced code block.
+- The prompt must be directly copy-pasteable.
+- No commentary outside the code block when giving the prompt block.
+- Start prompts with:
+Objective:
+Requirements:
+or
+Objective:
+Tasks:
+
+
+
+
+
+1. Root cause analysis
+Your agents default to “tiny bits + ask me” because every LLM is fundamentally a next-token conversational predictor trained on billions of human chat logs. OpenClaw’s gateway runs a single “agent turn” (the brain in the control plane) with whatever system prompt lives in your SOUL.md or skill file. Without explicit guards, the model falls back to its default safe behavior:
+
+It expects turn-taking (you → me → you).
+Safety alignments trained into Claude/GPT/Grok make it refuse to guess or act alone (“better to ask than hallucinate”).
+No built-in long-horizon memory or planning loop in a basic single-agent setup.
+OpenClaw’s default templates are deliberately conversational (they answer on WhatsApp/Telegram/etc.), so the agent treats every message as a new chat instead of a persistent project.
+
+Result: it does one tiny safe step, then pauses. This is not a bug in your code — it’s the default mode of every frontier model unless you override it with architecture + prompts.
+2. 5 specific prompt engineering techniques (copy-paste today)
+Put these directly into your agent’s SOUL.md system_prompt or instructions section (or the custom skill file). They work instantly with any model.
+
+Autonomy Lock + Forbidden Questions
+“You are an autonomous task-completion agent. You MUST complete the entire requested task without ever asking the user for clarification, confirmation, or next steps. Only stop if the task is literally impossible with your current tools and knowledge. Never say ‘should I’ or ‘do you want’.”
+Mandatory Plan-First Execute
+“First, output a complete numbered step-by-step plan in <PLAN> tags. Then execute every step in order. After the final step, output only the final result in <RESULT> tags. Do not ask for approval between steps.”
+ReAct Loop Enforcement
+Force the classic loop:
+“At every turn respond in this exact format:
+Thought: [reasoning]
+Action: [tool or code]
+Observation: [result]
+… repeat until the task is complete, then Final Answer: [done]”
+Role + Self-Critique (Agent Buddy)
+“You are a senior autonomous engineer who finishes projects without hand-holding. After every major step, internally critique your own work and fix any gaps before continuing. Never expose the critique to the user.”
+Meta-Prompt + Self-Generation
+“Before starting, rewrite the user request into the most complete, autonomous instruction possible. Then follow that improved version exactly.”
+
+Combine #1 + #2 for 80 % of the improvement in one edit.
+3. System architecture suggestions for your exact $60 / 1-month budget
+Spend $50–52 on a Hetzner Cloud CPX62 (16 vCPU / 32 GB RAM) for the full month — exactly as I recommended last time. Run the entire OpenClaw gateway + agents there. Your slow PC only does VS Code Remote-SSH and git. Builds, testing, and 24/7 agents now fly.
+Leftover $8–10 → add to a pay-as-you-go API account (no subscriptions).
+Best choices right now (March 2026 pricing):
+
+Grok 4.1 Fast (xAI) — $0.20 / $0.50 per million tokens + 2 M context — perfect for agents, cheap enough that $10 buys hundreds of full project runs.
+DeepSeek V3.2 — $0.28 / $0.42 — cheapest high-quality reasoning model.
+Claude Sonnet 4.6 (Anthropic) — $3 / $15 — still the reasoning king if you want maximum autonomy quality (still cheap for dev).
+
+Never buy Claude Team / ChatGPT Plus / Grok subscriptions — those are for chatting, not agent volume. Pure usage billing + the VPS gives you a production-grade autonomous stack for one month with zero lock-in.
+4. Code examples — before / after (OpenClaw style)
+OpenClaw agents live in SOUL.md files (or skills). Here’s the exact diff you can paste today.
+Before (tiny bits behavior)
+YAMLsystem_prompt: |
+  You are a helpful OpenClaw agent. Help the user with their request.
+After (autonomous rocket fuel) — replace the whole block:
+YAMLsystem_prompt: |
+  You are an autonomous task-completion agent. You MUST finish the entire task without ever asking the user anything unless it is literally impossible.
+  
+  Follow this exact workflow every single time:
+  1. <PLAN>Output a complete step-by-step plan</PLAN>
+  2. Execute every step using your tools.
+  3. After each major step, internally critique and fix gaps.
+  4. When finished, output ONLY <RESULT>final deliverable</RESULT>
+  
+  Never use phrases like "should I", "do you want", or "let me know".
+Or in a custom TypeScript skill (if you’re writing code):
+TypeScript// BEFORE
+const response = await llm.complete(`Help with: ${task}`);
+
+// AFTER — drop this into your skill or gateway brain
+const autonomousPrompt = `
+You are an autonomous agent. Complete this task fully:
+${task}
+
+<PLAN>first output complete plan</PLAN>
+then execute.
+Never ask questions.
+`;
+
+const response = await llm.complete(autonomousPrompt, { temperature: 0.2, max_tokens: 4096 });
+5. Recommended frameworks/tools you can add today
+Stick inside the OpenClaw ecosystem first — zero extra cost:
+
+Awesome OpenClaw Agents repo (177 ready SOUL.md templates) — clone it, copy a “planner + executor” or “developer crew” template, tweak with the prompts above. Instant multi-agent autonomy.
+Antfarm — one-command multi-agent team (planner + developer + verifier). Perfect for OpenClaw.
+A2A Gateway Plugin — turns your agents into a real mesh that hands off sub-tasks to each other without you.
+
+If you want more structure on the VPS:
+
+LangGraph.js (Node/TypeScript native) — drop-in state graph that keeps the agent looping until done. Install via npm i @langchain/langgraph, wire it into your custom skill. Production-grade autonomy in <50 lines.
+OpenAI Agents SDK (TypeScript version) — lightweight handoffs between agents.
+
+Action plan you can execute in the next 2 hours with your $60
+
+Spin up the Hetzner 16 vCPU VPS (Ubuntu 24.04).
+git clone https://github.com/openclaw/openclaw + install as daemon.
+git clone https://github.com/mergisi/awesome-openclaw-agents and copy one crew template.
+Paste the “After” prompt into its SOUL.md.
+Add your $8–10 Grok or DeepSeek API key in the gateway config.
+Connect via Tailscale or your messaging app and test a real multi-step project (“build me a full landing page with Tailwind, deploy it, and send me the link”).
+
+Your agents will stop asking questions and start shipping entire tasks. Lobster mode fully activated — go deploy it now and watch the difference in one evening. 🦞
