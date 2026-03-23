@@ -65,6 +65,12 @@
     ]
   },
   "tools": {
+    "sessions": {
+      "visibility": "all"
+    },
+    "agentToAgent": {
+      "enabled": true
+    },
     "profile": "coding",
     "web": {
       "search": {
@@ -118,6 +124,9 @@
   "plugins": {
     "entries": {
       "discord": {
+        "enabled": true
+      },
+      "agents-dm-btn": {
         "enabled": true
       }
     }

@@ -1,0 +1,8 @@
+{
+  "id": "agents-dm-btn",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

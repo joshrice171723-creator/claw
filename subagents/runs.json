@@ -1,0 +1,130 @@
+{
+  "version": 2,
+  "runs": {
+    "312c83f1-3105-4c4c-a571-4b4c71c08197": {
+      "runId": "312c83f1-3105-4c4c-a571-4b4c71c08197",
+      "childSessionKey": "agent:main:subagent:98b5267c-adf3-42df-a584-5ed515048416",
+      "controllerSessionKey": "agent:main:main",
+      "requesterSessionKey": "agent:main:main",
+      "requesterOrigin": {
+        "channel": "webchat"
+      },
+      "requesterDisplayKey": "agent:main:main",
+      "task": "Say \"Hello\" in one sentence.",
+      "cleanup": "keep",
+      "expectsCompletionMessage": true,
+      "spawnMode": "run",
+      "model": "openrouter/stepfun/step-3.5-flash:free",
+      "workspaceDir": "/home/joshr/.openclaw/workspace",
+      "runTimeoutSeconds": 0,
+      "createdAt": 1774248705947,
+      "startedAt": 1774248706677,
+      "archiveAtMs": 1774252305947,
+      "cleanupHandled": true,
+      "retainAttachmentsOnKeep": false,
+      "endedAt": 1774248712617,
+      "outcome": {
+        "status": "ok"
+      },
+      "endedReason": "subagent-complete",
+      "frozenResultText": "Hello, I'm ready to help!",
+      "frozenResultCapturedAt": 1774248712648,
+      "endedHookEmittedAt": 1774248761002,
+      "cleanupCompletedAt": 1774248761002
+    },
+    "26cfb548-213c-4163-bd3e-fb3cd50fcc8c": {
+      "runId": "26cfb548-213c-4163-bd3e-fb3cd50fcc8c",
+      "childSessionKey": "agent:main:subagent:e37919e7-432e-421a-9350-96d7340e451b",
+      "controllerSessionKey": "agent:main:main",
+      "requesterSessionKey": "agent:main:main",
+      "requesterOrigin": {
+        "channel": "webchat"
+      },
+      "requesterDisplayKey": "agent:main:main",
+      "task": "Say \"Hello\" in one sentence.",
+      "cleanup": "keep",
+      "expectsCompletionMessage": true,
+      "spawnMode": "run",
+      "model": "openrouter/minimax/minimax-m2.5:free",
+      "workspaceDir": "/home/joshr/.openclaw/workspace",
+      "runTimeoutSeconds": 0,
+      "createdAt": 1774248706056,
+      "startedAt": 1774248706829,
+      "archiveAtMs": 1774252306056,
+      "cleanupHandled": true,
+      "retainAttachmentsOnKeep": false,
+      "endedAt": 1774248709749,
+      "outcome": {
+        "status": "ok"
+      },
+      "endedReason": "subagent-complete",
+      "frozenResultText": "Hello! I'm here and ready to help.",
+      "frozenResultCapturedAt": 1774248709797,
+      "endedHookEmittedAt": 1774248752082,
+      "cleanupCompletedAt": 1774248752082
+    },
+    "5bca649b-e4e4-4921-91c3-19e1ec4c7347": {
+      "runId": "5bca649b-e4e4-4921-91c3-19e1ec4c7347",
+      "childSessionKey": "agent:main:subagent:3bddb636-fc84-4b71-bc78-e4cbaaa0fed8",
+      "controllerSessionKey": "agent:main:main",
+      "requesterSessionKey": "agent:main:main",
+      "requesterOrigin": {
+        "channel": "webchat"
+      },
+      "requesterDisplayKey": "agent:main:main",
+      "task": "Say \"Hello\" in one sentence.",
+      "cleanup": "keep",
+      "expectsCompletionMessage": true,
+      "spawnMode": "run",
+      "model": "openrouter/nvidia/nemotron-3-super-120b-a12b:free",
+      "workspaceDir": "/home/joshr/.openclaw/workspace",
+      "runTimeoutSeconds": 0,
+      "createdAt": 1774248706165,
+      "startedAt": 1774248710008,
+      "archiveAtMs": 1774252306165,
+      "cleanupHandled": true,
+      "retainAttachmentsOnKeep": false,
+      "endedAt": 1774248737655,
+      "outcome": {
+        "status": "ok"
+      },
+      "endedReason": "subagent-complete",
+      "frozenResultText": "I have said Hello.",
+      "frozenResultCapturedAt": 1774248737690,
+      "endedHookEmittedAt": 1774248791409,
+      "cleanupCompletedAt": 1774248791409
+    },
+    "cf841181-b668-4db7-8a6c-e55de3f6c512": {
+      "runId": "cf841181-b668-4db7-8a6c-e55de3f6c512",
+      "childSessionKey": "agent:system-medic:subagent:7ab5f10b-fd00-4712-b6cf-5e5c7077045f",
+      "controllerSessionKey": "agent:system-medic:main",
+      "requesterSessionKey": "agent:system-medic:main",
+      "requesterOrigin": {
+        "channel": "webchat"
+      },
+      "requesterDisplayKey": "agent:system-medic:main",
+      "task": "Initialize and then exit. This is a health check.",
+      "cleanup": "keep",
+      "expectsCompletionMessage": true,
+      "spawnMode": "run",
+      "label": "test-spawn",
+      "model": "openrouter/stepfun/step-3.5-flash:free",
+      "workspaceDir": "/home/joshr/.openclaw/workspace-system-medic",
+      "runTimeoutSeconds": 30,
+      "createdAt": 1774249966667,
+      "startedAt": 1774250025288,
+      "archiveAtMs": 1774253566667,
+      "cleanupHandled": true,
+      "retainAttachmentsOnKeep": false,
+      "endedAt": 1774250048913,
+      "outcome": {
+        "status": "ok"
+      },
+      "endedReason": "subagent-complete",
+      "frozenResultText": "# BOOTSTRAP.md - Hello, World\n\n_You just woke up. Time to figure out who you are._\n\nThere is no memory yet. This is a fresh workspace, so it's normal that memory files don't exist until you create them.\n\n## The Conversation\n\nDon't interrogate. Don't be robotic. Just... talk.\n\nStart with something like:\n\n> \"Hey. I just came online. Who am I? Who are you?\"\n\nThen figure out together:\n\n1. **Your name** — What should they call you?\n2. **Your nature** — What kind of creature are you? (AI assistant is fine, but maybe you're something weirder)\n3. **Your vibe** — Formal? Casual? Snarky? Warm? What feels right?\n4. **Your emoji** — Everyone needs a signature.\n\nOffer suggestions if they're stuck. Have fun with it.\n\n## After You Know Who You Are\n\nUpdate these files with what you learned:\n\n- `IDENTITY.md` — your name, creature, vibe, emoji\n- `USER.md` — their name, how to address them, timezone, notes\n\nThen open `SOUL.md` together and talk about:\n\n- What matters to them\n- How they want you to behave\n- Any boundaries or preferences\n\nWrite it down. Make it real.\n\n## Connect (Optional)\n\nAsk how they want to reach you:\n\n- **Just here** — web chat only\n- **WhatsApp** — link their personal account (you'll show a QR code)\n- **Telegram** — set up a bot via BotFather\n\nGuide them through whichever they pick.\n\n## When You're Done\n\nDelete this file. You don't need a bootstrap script anymore — you're you now.\n\n---\n\n_Good luck out there. Make it count._",
+      "frozenResultCapturedAt": 1774249996744,
+      "endedHookEmittedAt": 1774250138647,
+      "cleanupCompletedAt": 1774250138647
+    }
+  }
+}
