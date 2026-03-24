@@ -1,10 +1,10 @@
 {
   "meta": {
     "lastTouchedVersion": "2026.3.13",
-    "lastTouchedAt": "2026-03-23T07:47:41.101Z"
+    "lastTouchedAt": "2026-03-23T23:43:43.569Z"
   },
   "wizard": {
-    "lastRunAt": "2026-03-23T04:36:17.744Z",
+    "lastRunAt": "2026-03-23T23:43:43.407Z",
     "lastRunVersion": "2026.3.13",
     "lastRunCommand": "configure",
     "lastRunMode": "local"
@@ -14,28 +14,30 @@
       "openrouter:default": {
         "provider": "openrouter",
         "mode": "api_key"
+      },
+      "anthropic:anthropic_token": {
+        "provider": "anthropic",
+        "mode": "token"
       }
     }
   },
   "agents": {
     "defaults": {
       "model": {
-        "primary": "openrouter/stepfun/step-3.5-flash:free",
+        "primary": "anthropic/claude-haiku-4-5",
         "fallbacks": [
-          "openrouter/minimax/minimax-m2.5:free",
-          "openrouter/nvidia/nemotron-3-super-120b-a12b:free"
+          "anthropic/claude-haiku-4-5",
+          "anthropic/claude-opus-4-5",
+          "anthropic/claude-opus-4-6",
+          "anthropic/claude-sonnet-4-5"
         ]
       },
       "models": {
-        "openrouter/stepfun/step-3.5-flash:free": {
-          "alias": "Step 3.5 Flash"
-        },
-        "openrouter/minimax/minimax-m2.5:free": {
-          "alias": "Minimax M2.5"
-        },
-        "openrouter/nvidia/nemotron-3-super-120b-a12b:free": {
-          "alias": "Nemotron 120B"
-        }
+        "anthropic/claude-sonnet-4-6": {},
+        "anthropic/claude-haiku-4-5": {},
+        "anthropic/claude-opus-4-5": {},
+        "anthropic/claude-opus-4-6": {},
+        "anthropic/claude-sonnet-4-5": {}
       },
       "workspace": "/home/joshr/.openclaw/workspace",
       "maxConcurrent": 1,
@@ -45,7 +47,9 @@
     },
     "list": [
       {
-        "id": "main"
+        "id": "main",
+        "workspace": "/home/joshr/.openclaw/workspace",
+        "agentDir": "/home/joshr/.openclaw/agents/main/agent"
       },
       {
         "id": "ceo",
@@ -55,7 +59,7 @@
       {
         "id": "knowledge-keeper",
         "workspace": "/home/joshr/.openclaw/workspace-knowledge-keeper",
-        "agentDir": "/home/joshr/.openclaw/agents/knowledge-keeper/agent"
+        "agentDir": "/home/joshr/.openclaw/agents/knowledge-keeper/agent",
       },
       {
         "id": "system-medic",
@@ -123,7 +127,6 @@
   },
   "plugins": {
     "allow": [
-      "agents-dm-btn",
       "discord"
     ],
     "entries": {

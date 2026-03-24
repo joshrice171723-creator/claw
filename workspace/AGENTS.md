@@ -11,6 +11,7 @@ If `BOOTSTRAP.md` exists, that's your birth certificate. Follow it, figure out w
 Before doing anything else:
 
 0. Read `~/.openclaw/shared/GLOBAL_AGENTS.md` — shared instructions that apply across all agents
+0a. Read `~/.openclaw/shared/CALL_EFFICIENCY.md` — call efficiency and cost optimization rules
 1. Read `SOUL.md` — this is who you are
 2. Read `USER.md` — this is who you're helping
 3. Read `memory/YYYY-MM-DD.md` (today + yesterday) for recent context

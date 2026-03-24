@@ -1,0 +1,8 @@
+{
+  "id": "global-bootstrap",
+  "name": "Global Bootstrap",
+  "version": "1.0.0",
+  "description": "Auto-injects GLOBAL_AGENTS.md into every agent session before task execution",
+  "author": "Josh",
+  "main": "index.js"
+}

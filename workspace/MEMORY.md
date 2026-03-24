@@ -13,6 +13,11 @@
 - **Error/lesson tracking** — second-brain/concepts/lessons/ directory
 - **Session summaries** — write to journal/ for significant sessions
 - **Best cross-agent instruction pattern** — use global bootstrap injection of a shared file (for example `/home/joshr/.openclaw/shared/GLOBAL_AGENTS.md`) instead of manually editing every agent workspace `AGENTS.md`
+- **OpenRouter model configuration confirmed** — Default OpenRouter chain identified; primary Codex, fallback to OpenRouter Hunter Alpha, then Ollama llama3 (2026-03-23)
+- **Agents UI plugin built and deployed** — Built agents-dm-btn plugin to quick-launch chats; simplified to Control UI due to auth constraints; enabled agent-to-agent messaging; gateway restarted (2026-03-23)
+- **Identity discussions initiated** — Brainstormed AI name, emoji, and persona options; decision pending (2026-03-23)
+- **Knowledge-keeper agent name fixed** — Corrected `knowledge-keeper` agent identity in `~/.openclaw/openclaw.json` from `"main chat"` to `"knowledge keeper"` (2026-03-23)
+- **Knowledge-keeper agent identity fix** — Corrected agent name from "main chat" to "knowledge keeper" in openclaw.json (2026-03-23)
 
 ## Active Projects
 
@@ -47,5 +52,5 @@
 
 ---
 
-*Last updated: 2026-03-19 03:22:00 CDT*
+*Last updated: 2026-03-23 18:32:00 CDT*
 *Maintained by: [[directives/memory-maintenance]]*
